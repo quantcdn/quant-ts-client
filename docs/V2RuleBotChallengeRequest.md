@@ -34,6 +34,7 @@ Name | Type | Description | Notes
 **robot_challenge_type** | **string** | Challenge type (invisible or checkbox) | [default to undefined]
 **robot_challenge_verification_ttl** | **number** | Verification TTL in seconds | [optional] [default to 10800]
 **robot_challenge_challenge_ttl** | **number** | Challenge TTL in seconds | [optional] [default to 30]
+**robot_challenge_verified_bots** | [**V2RuleBotChallengeActionRobotChallengeVerifiedBots**](V2RuleBotChallengeActionRobotChallengeVerifiedBots.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -70,6 +71,7 @@ const instance: V2RuleBotChallengeRequest = {
     robot_challenge_type,
     robot_challenge_verification_ttl,
     robot_challenge_challenge_ttl,
+    robot_challenge_verified_bots,
 };
 ```
 

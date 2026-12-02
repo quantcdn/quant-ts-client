@@ -615,6 +615,7 @@ docs/V2RuleAuthFunctionRequest.md
 docs/V2RuleAuthRequest.md
 docs/V2RuleBotChallenge.md
 docs/V2RuleBotChallengeAction.md
+docs/V2RuleBotChallengeActionRobotChallengeVerifiedBots.md
 docs/V2RuleBotChallengeRequest.md
 docs/V2RuleContentFilter.md
 docs/V2RuleContentFilterAction.md

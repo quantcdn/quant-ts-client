@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **preset** | **string** | Preset scope bundle | [optional] [default to undefined]
 **scopes** | **Array&lt;string&gt;** | Individual scopes (mutually exclusive with preset) | [optional] [default to undefined]
 **projects** | **Array&lt;number&gt;** | Project IDs to restrict this token to | [optional] [default to undefined]
+**applications** | **Array&lt;string&gt;** | Quant Cloud application names to restrict this token to. The token can then reach only these applications and their environments. Each application must exist in the organization. | [optional] [default to undefined]
 **expires_in** | **string** | Token expiration period | [optional] [default to undefined]
 
 ## Example
@@ -21,6 +22,7 @@ const instance: TokensCreateRequest = {
     preset,
     scopes,
     projects,
+    applications,
     expires_in,
 };
 ```
