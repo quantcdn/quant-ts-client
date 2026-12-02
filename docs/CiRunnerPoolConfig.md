@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **architectures** | **Set&lt;string&gt;** |  | [optional] [default to undefined]
 **networkMode** | **string** |  | [optional] [default to NetworkModeEnum_Public]
 **egressAllowlist** | **Array&lt;string&gt;** | Domains allowed when networkMode is restricted. Wildcard only as a leading *. label. | [optional] [default to undefined]
-**idleTimeoutMinutes** | **number** |  | [optional] [default to 15]
+**idleTimeoutMinutes** | **number** | A VM stops when the pool has not needed it (on that architecture) for this many minutes, also while other VMs of the pool run jobs. A stopped VM starts again from the warm pool in about 20 s. The default was 15 before 2026-11-30; pools keep the value they have. | [optional] [default to 5]
 **businessHoursWarm** | [**CiRunnerPoolConfigBusinessHoursWarm**](CiRunnerPoolConfigBusinessHoursWarm.md) |  | [optional] [default to undefined]
 **connection** | [**CiRunnerPoolConfigConnection**](CiRunnerPoolConfigConnection.md) |  | [optional] [default to undefined]
 **cacheResidency** | **string** | Where the pool\&#39;s GitHub Actions build cache may live. au-only keeps cache data in Australia; if the pool\&#39;s cache is unavailable, jobs run without a cache. allow-github lets jobs use GitHub\&#39;s cache when the pool\&#39;s cache is unavailable. When not set, a pool that accepts public repositories uses allow-github and every other pool uses au-only. A change applies to the next job each runner machine starts. | [optional] [default to undefined]

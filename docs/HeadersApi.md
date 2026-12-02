@@ -11,6 +11,7 @@ All URIs are relative to *https://dashboard.quantcdn.io*
 # **headersCreate**
 > { [key: string]: string; } headersCreate(v2CustomHeaderRequest)
 
+Replaces the custom headers of the project. On a project that Security > CSP manages, the CSP header names in the request are ignored and their stored values stay; the response header X-Quant-Warning then names them. The status is still 200.
 
 ### Example
 
@@ -61,7 +62,7 @@ const { status, data } = await apiInstance.headersCreate(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | The request has succeeded. |  -  |
+|**200** | The request has succeeded. The body is the stored header map. When Security &gt; CSP manages the project, the CSP header names of the request (Content-Security-Policy, Content-Security-Policy-Report-Only, Reporting-Endpoints) are not changed, and the response header X-Quant-Warning names them. |  -  |
 |**400** | The server could not understand the request due to invalid syntax. |  -  |
 |**403** | Access is forbidden. |  -  |
 
