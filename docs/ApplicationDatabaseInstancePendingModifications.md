@@ -1,4 +1,4 @@
-# ApplicationDatabasePendingModifications
+# ApplicationDatabaseInstancePendingModifications
 
 A resize RDS has accepted but not applied yet. Absent when there is none.
 
@@ -13,9 +13,9 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApplicationDatabasePendingModifications } from '@quantcdn/quant-client';
+import { ApplicationDatabaseInstancePendingModifications } from '@quantcdn/quant-client';
 
-const instance: ApplicationDatabasePendingModifications = {
+const instance: ApplicationDatabaseInstancePendingModifications = {
     instanceClass,
     storageGb,
     multiAz,

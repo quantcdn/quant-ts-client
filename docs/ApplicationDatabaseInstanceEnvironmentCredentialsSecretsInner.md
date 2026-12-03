@@ -1,4 +1,4 @@
-# ApplicationDatabaseEnvironmentCredentialsSecretsInner
+# ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner
 
 
 ## Properties
@@ -11,9 +11,9 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApplicationDatabaseEnvironmentCredentialsSecretsInner } from '@quantcdn/quant-client';
+import { ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner } from '@quantcdn/quant-client';
 
-const instance: ApplicationDatabaseEnvironmentCredentialsSecretsInner = {
+const instance: ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner = {
     environment,
     secretName,
 };

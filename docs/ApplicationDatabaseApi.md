@@ -79,7 +79,7 @@ const { status, data } = await apiInstance.deleteApplicationDatabase(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getApplicationDatabase**
-> ApplicationDatabase getApplicationDatabase()
+> ApplicationDatabaseInstance getApplicationDatabase()
 
 Poll this for a database being added: status is provisioning, ready or failed.
 
@@ -116,7 +116,7 @@ const { status, data } = await apiInstance.getApplicationDatabase(
 
 ### Return type
 
-**ApplicationDatabase**
+**ApplicationDatabaseInstance**
 
 ### Authorization
 

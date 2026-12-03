@@ -56,9 +56,10 @@ docs/Application.md
 docs/ApplicationCache.md
 docs/ApplicationDatabase.md
 docs/ApplicationDatabaseApi.md
-docs/ApplicationDatabaseEnvironmentCredentialsSecretsInner.md
 docs/ApplicationDatabaseError.md
-docs/ApplicationDatabasePendingModifications.md
+docs/ApplicationDatabaseInstance.md
+docs/ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner.md
+docs/ApplicationDatabaseInstancePendingModifications.md
 docs/ApplicationDatabases.md
 docs/ApplicationDeploymentInformationInner.md
 docs/ApplicationFilesystem.md
@@ -157,6 +158,8 @@ docs/CreateCustomTool201Response.md
 docs/CreateCustomToolRequest.md
 docs/CreateEnvironment403Response.md
 docs/CreateEnvironmentRequest.md
+docs/CreateEnvironmentRequestDatabase.md
+docs/CreateEnvironmentRequestDatabaseCopyFrom.md
 docs/CreateEnvironmentRequestEnvironmentInner.md
 docs/CreateFilterPolicyRequest.md
 docs/CreateFilterPolicyRequestRulesInner.md
