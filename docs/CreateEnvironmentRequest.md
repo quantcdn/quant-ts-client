@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **spotConfiguration** | [**SpotConfiguration**](SpotConfiguration.md) |  | [optional] [default to undefined]
 **environment** | [**Array&lt;CreateEnvironmentRequestEnvironmentInner&gt;**](CreateEnvironmentRequestEnvironmentInner.md) | Environment variables to inject | [optional] [default to undefined]
 **mergeEnvironment** | **boolean** | Whether to merge environment variables with cloned ones (true) or replace them (false). Default: false | [optional] [default to undefined]
+**database** | [**CreateEnvironmentRequestDatabase**](CreateEnvironmentRequestDatabase.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -34,6 +35,7 @@ const instance: CreateEnvironmentRequest = {
     spotConfiguration,
     environment,
     mergeEnvironment,
+    database,
 };
 ```
 

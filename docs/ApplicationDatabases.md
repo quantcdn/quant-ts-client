@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **orgName** | **string** |  | [optional] [default to undefined]
 **appName** | **string** |  | [optional] [default to undefined]
-**active** | [**ApplicationDatabase**](ApplicationDatabase.md) |  | [optional] [default to undefined]
-**next** | [**ApplicationDatabase**](ApplicationDatabase.md) |  | [optional] [default to undefined]
-**previous** | [**ApplicationDatabase**](ApplicationDatabase.md) |  | [optional] [default to undefined]
+**active** | [**ApplicationDatabaseInstance**](ApplicationDatabaseInstance.md) |  | [optional] [default to undefined]
+**next** | [**ApplicationDatabaseInstance**](ApplicationDatabaseInstance.md) |  | [optional] [default to undefined]
+**previous** | [**ApplicationDatabaseInstance**](ApplicationDatabaseInstance.md) |  | [optional] [default to undefined]
 
 ## Example
 
