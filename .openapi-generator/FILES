@@ -55,6 +55,11 @@ docs/AlertChannelsApi.md
 docs/Application.md
 docs/ApplicationCache.md
 docs/ApplicationDatabase.md
+docs/ApplicationDatabaseApi.md
+docs/ApplicationDatabaseEnvironmentCredentialsSecretsInner.md
+docs/ApplicationDatabaseError.md
+docs/ApplicationDatabasePendingModifications.md
+docs/ApplicationDatabases.md
 docs/ApplicationDeploymentInformationInner.md
 docs/ApplicationFilesystem.md
 docs/ApplicationImageReference.md
@@ -182,6 +187,8 @@ docs/DecideToolProposalRequest.md
 docs/DeleteAIAgent200Response.md
 docs/DeleteAISession200Response.md
 docs/DeleteAgentOverlay200Response.md
+docs/DeleteApplicationDatabaseRequest.md
+docs/DeleteApplicationDatabaseResponse.md
 docs/DeleteAutoMode200Response.md
 docs/DeleteBackup200Response.md
 docs/DeleteCustomTool200Response.md
@@ -364,6 +371,10 @@ docs/PostSlackBotMessageRequest.md
 docs/ProjectsApi.md
 docs/ProjectsDelete409Response.md
 docs/ProjectsDelete503Response.md
+docs/PromoteApplicationDatabaseResponse.md
+docs/PromoteApplicationDatabaseResponseRedeployFailedInner.md
+docs/ProvisionApplicationDatabaseAccepted.md
+docs/ProvisionApplicationDatabaseRequest.md
 docs/PurgeApi.md
 docs/PurgeCreate200Response.md
 docs/PurgeCreateRequest.md
@@ -378,6 +389,9 @@ docs/QueryVectorCollection200ResponsePagination.md
 docs/QueryVectorCollection200ResponseResultsInner.md
 docs/QueryVectorCollectionRequest.md
 docs/QueryVectorCollectionRequestFilter.md
+docs/ResizeApplicationDatabaseRequest.md
+docs/ResizeApplicationDatabaseResponse.md
+docs/ResizeApplicationDatabaseResponseChanges.md
 docs/ResourceAttachment.md
 docs/ResourcesApi.md
 docs/RestoreDatabase202Response.md
