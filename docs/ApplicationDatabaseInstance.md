@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **status** | **string** | Poll this for a database being added. | [optional] [default to undefined]
 **statusMessage** | **string** | Why a database failed. | [optional] [default to undefined]
 **engine** | **string** |  | [optional] [default to undefined]
+**_class** | **string** | Present for an Aurora Serverless cluster only. Absent: an RDS instance. A serverless database has minAcu, maxAcu and secondsUntilAutoPause and no instanceClass, storageGb, multiAz or pendingModifications; rdsStatus is the cluster status. | [optional] [default to undefined]
+**minAcu** | **number** | aurora-serverless only. | [optional] [default to undefined]
+**maxAcu** | **number** | aurora-serverless only. | [optional] [default to undefined]
+**secondsUntilAutoPause** | **number** | aurora-serverless only. | [optional] [default to undefined]
 **rdsStatus** | **string** | The live instance status. Absent when it could not be read. | [optional] [default to undefined]
 **endpoint** | **string** |  | [optional] [default to undefined]
 **port** | **number** |  | [optional] [default to undefined]
@@ -35,6 +39,10 @@ const instance: ApplicationDatabaseInstance = {
     status,
     statusMessage,
     engine,
+    _class,
+    minAcu,
+    maxAcu,
+    secondsUntilAutoPause,
     rdsStatus,
     endpoint,
     port,

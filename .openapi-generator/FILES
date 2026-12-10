@@ -142,6 +142,7 @@ docs/CrawlersRunRequest.md
 docs/CreateAIAgent201Response.md
 docs/CreateAIAgentRequest.md
 docs/CreateAIAgentRequestMcpServersInner.md
+docs/CreateAIAgentRequestResponseFormat.md
 docs/CreateAISession201Response.md
 docs/CreateAISessionRequest.md
 docs/CreateAISessionRequestInitialMessagesInner.md
@@ -166,6 +167,8 @@ docs/CreateFilterPolicyRequestRulesInner.md
 docs/CreateFilterPolicyRequestRulesInnerMatch.md
 docs/CreateOrchestrationRequest.md
 docs/CreateOrchestrationRequestInputSource.md
+docs/CreateOrchestrationRequestInputSourceItemsInner.md
+docs/CreateOrchestrationRequestRetryPolicy.md
 docs/CreateOrchestrationRequestStopCondition.md
 docs/CreateOrgResourceRequest.md
 docs/CreateOrgResourceRequestConfig.md
@@ -306,6 +309,7 @@ docs/KVLinkToProjectRequest.md
 docs/ListAIAgents200Response.md
 docs/ListAIAgents200ResponseAgentsInner.md
 docs/ListAIAgents200ResponseAgentsInnerMcpServersInner.md
+docs/ListAIAgents200ResponseAgentsInnerResponseFormat.md
 docs/ListAIModels200Response.md
 docs/ListAIModels200ResponseModelsInner.md
 docs/ListAIModels200ResponseModelsInnerCapabilities.md
@@ -330,6 +334,9 @@ docs/ListMcpServers200Response.md
 docs/ListMcpServers200ResponseServersInner.md
 docs/ListOrchestrationBatches200Response.md
 docs/ListOrchestrationBatches200ResponseBatchesInner.md
+docs/ListOrchestrationBatches200ResponseBatchesInnerResultsInner.md
+docs/ListOrchestrationBatches200ResponseBatchesInnerResultsInnerOutcome.md
+docs/ListOrchestrationBatches200ResponseBatchesInnerResultsInnerOutcomeError.md
 docs/ListOrchestrations200Response.md
 docs/ListSkillCollections200Response.md
 docs/ListSkillCollections200ResponseCollectionsInner.md

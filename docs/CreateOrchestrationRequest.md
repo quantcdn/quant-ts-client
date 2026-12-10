@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **batchSize** | **number** | Items per batch | [optional] [default to 10]
 **concurrency** | **number** | Concurrent items within a batch | [optional] [default to 1]
 **stopCondition** | [**CreateOrchestrationRequestStopCondition**](CreateOrchestrationRequestStopCondition.md) |  | [optional] [default to undefined]
+**retryPolicy** | [**CreateOrchestrationRequestRetryPolicy**](CreateOrchestrationRequestRetryPolicy.md) |  | [optional] [default to undefined]
 **assignedSkills** | **Array&lt;string&gt;** | Skill IDs to assign | [optional] [default to undefined]
 **context** | **object** | Optional context merged into each item before processing (e.g. shared credentials or endpoints) | [optional] [default to undefined]
 **autoStart** | **boolean** | Whether to start immediately | [optional] [default to true]
@@ -33,6 +34,7 @@ const instance: CreateOrchestrationRequest = {
     batchSize,
     concurrency,
     stopCondition,
+    retryPolicy,
     assignedSkills,
     context,
     autoStart,

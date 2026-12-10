@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **guardrailPreset** | **string** | Guardrail preset name | [optional] [default to undefined]
 **filterPolicies** | **Array&lt;string&gt;** | Filter policy IDs applied to this agent\&#39;s requests (organisation agents) | [optional] [default to undefined]
 **mcpServers** | [**Array&lt;ListAIAgents200ResponseAgentsInnerMcpServersInner&gt;**](ListAIAgents200ResponseAgentsInnerMcpServersInner.md) | Attached MCP servers. A platform agent shows its organisation overlay\&#39;s attachments. | [optional] [default to undefined]
+**responseFormat** | [**ListAIAgents200ResponseAgentsInnerResponseFormat**](ListAIAgents200ResponseAgentsInnerResponseFormat.md) |  | [optional] [default to undefined]
 **isGlobal** | **boolean** | Whether this is a platform-managed global agent | [optional] [default to undefined]
 **hasOverlay** | **boolean** | Whether the requesting org has a per-org overlay for this global agent | [optional] [default to undefined]
 **createdBy** | **string** |  | [optional] [default to undefined]
@@ -49,6 +50,7 @@ const instance: GetAIAgent200ResponseAgent = {
     guardrailPreset,
     filterPolicies,
     mcpServers,
+    responseFormat,
     isGlobal,
     hasOverlay,
     createdBy,
