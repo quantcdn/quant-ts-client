@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**index** | **number** | Batch index; the value used for &#x60;startAfter&#x60;/&#x60;nextToken&#x60; | [optional] [default to undefined]
 **batchId** | **string** |  | [optional] [default to undefined]
 **orchestrationId** | **string** |  | [optional] [default to undefined]
 **iteration** | **number** |  | [optional] [default to undefined]
@@ -15,6 +16,7 @@ Name | Type | Description | Notes
 **startedAt** | **string** |  | [optional] [default to undefined]
 **completedAt** | **string** |  | [optional] [default to undefined]
 **error** | **string** |  | [optional] [default to undefined]
+**results** | [**Array&lt;ListOrchestrationBatches200ResponseBatchesInnerResultsInner&gt;**](ListOrchestrationBatches200ResponseBatchesInnerResultsInner.md) | Per-item results | [optional] [default to undefined]
 
 ## Example
 
@@ -22,6 +24,7 @@ Name | Type | Description | Notes
 import { ListOrchestrationBatches200ResponseBatchesInner } from '@quantcdn/quant-client';
 
 const instance: ListOrchestrationBatches200ResponseBatchesInner = {
+    index,
     batchId,
     orchestrationId,
     iteration,
@@ -32,6 +35,7 @@ const instance: ListOrchestrationBatches200ResponseBatchesInner = {
     startedAt,
     completedAt,
     error,
+    results,
 };
 ```
 

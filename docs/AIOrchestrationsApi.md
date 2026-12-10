@@ -75,7 +75,7 @@ const { status, data } = await apiInstance.cancelOrchestration(
 # **createOrchestration**
 > object createOrchestration(createOrchestrationRequest)
 
-Create a new durable orchestration for batch processing.      *      * **Input Sources:**      * - `static`: Process a fixed list of items      * - `task_query`: Process tasks matching a query      * - `generator`: AI generates items from a prompt      *      * **Stop Conditions:**      * - `all_complete`: Stop when all items processed      * - `max_iterations`: Stop after N iterations      * - `condition`: AI evaluates a prompt to decide      * - `manual`: Run until manually stopped      *      * **Auto-start:**      * By default, the orchestration starts immediately. Set `autoStart: false` to create in pending state.
+Create a new durable orchestration for batch processing.      *      * **Input Sources:**      * - `static`: Process a fixed list of items      * - `task_query`: Process tasks matching a query      * - `generator`: AI generates items from a prompt      *      * **Stop Conditions:**      * - `all_complete`: Stop when all items processed      * - `max_iterations`: Stop after N iterations      * - `condition`: AI evaluates a prompt to decide      * - `manual`: Run until manually stopped      *      * **Auto-start:**      * By default, the orchestration starts immediately. Set `autoStart: false` to create in pending state.      *      * **Item keys:**      * Items may carry an `itemKey` (1-200 characters, letters, digits and `. _ : @ / = + -`, starting with a      * letter or digit, unique per orchestration; default `item-<position>`). It identifies the item in the batch      * results. Poll `GET .../orchestrations/{orchestrationId}` for status and `.../batches` for per-item results.      * The platform\'s 400 validation errors are returned unchanged.      *      * With failed items the run ends `completed_with_failures`, otherwise `completed`.
 
 ### Example
 
@@ -124,8 +124,9 @@ const { status, data } = await apiInstance.createOrchestration(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Orchestration created |  -  |
-|**400** | Invalid request |  -  |
+|**400** | Invalid request (platform validation error, returned unchanged: bad itemKey, duplicate itemKey, ...) |  -  |
 |**403** | Access denied |  -  |
+|**422** | Invalid request fields (portal validation, e.g. a &#x60;delivery&#x60; field, which is not supported) |  -  |
 |**500** | Failed to create orchestration |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -191,7 +192,7 @@ void (empty response body)
 # **getOrchestration**
 > object getOrchestration()
 
-Get orchestration details including status and progress.      *      * **Progress Tracking:**      * - `total`: Total items to process      * - `completed`: Successfully processed      * - `failed`: Failed processing      * - `pending`: Awaiting processing
+Get orchestration details including status and progress.      *      * **Progress Tracking:**      * - `total`: Total items to process      * - `completed`: Successfully processed      * - `failed`: Failed processing      * - `pending`: Awaiting processing      *      * **Status:** `pending`, `running`, `paused`, `completed`, `completed_with_failures`, `failed`, `cancelled`.      * `completed_with_failures` is the end state when the run finished but at least one item failed.
 
 ### Example
 
@@ -248,7 +249,7 @@ const { status, data } = await apiInstance.getOrchestration(
 # **listOrchestrationBatches**
 > ListOrchestrationBatches200Response listOrchestrationBatches()
 
-Get history of batches processed by this orchestration. Returns paginated batch records with status and item counts.
+Get history of batches processed by this orchestration. Returns paginated batch records with status and item counts, ordered by batch index. Each entry in a batch\'s `results` carries the item\'s `itemKey` and `outcome`: `{status: succeeded|failed, output, error: {reason, message}, model, usage}`, with `output` present when `succeeded` and `error` present when `failed`. Poll this endpoint for per-item results. To page through results, pass the `nextToken` from the previous response as `startAfter`; when `nextToken` is absent there are no more pages.
 
 ### Example
 
@@ -263,13 +264,17 @@ const apiInstance = new AIOrchestrationsApi(configuration);
 
 let organisation: string; //The organisation machine name (default to undefined)
 let orchestrationId: string; //Orchestration identifier (default to undefined)
-let limit: number; //Maximum number of batches to return (optional) (default to 20)
-let cursor: string; //Pagination cursor from previous response (optional) (default to undefined)
+let limit: number; //Maximum number of batches to return (optional) (default to 25)
+let startAfter: number; //Return batches with a batch index greater than this value. Use the `nextToken` from the previous response. (optional) (default to undefined)
+let status: 'pending' | 'running' | 'completed' | 'failed'; //Only return batches with this status. The platform does not yet apply `startAfter` to status-filtered queries, so only the first page of a filtered result is reachable. (optional) (default to undefined)
+let cursor: string; //Deprecated. Any string is accepted. A batch index (digits) is treated as `startAfter`, which wins when both are given. Any other value is ignored: the platform has no opaque cursor. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listOrchestrationBatches(
     organisation,
     orchestrationId,
     limit,
+    startAfter,
+    status,
     cursor
 );
 ```
@@ -280,8 +285,10 @@ const { status, data } = await apiInstance.listOrchestrationBatches(
 |------------- | ------------- | ------------- | -------------|
 | **organisation** | [**string**] | The organisation machine name | defaults to undefined|
 | **orchestrationId** | [**string**] | Orchestration identifier | defaults to undefined|
-| **limit** | [**number**] | Maximum number of batches to return | (optional) defaults to 20|
-| **cursor** | [**string**] | Pagination cursor from previous response | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of batches to return | (optional) defaults to 25|
+| **startAfter** | [**number**] | Return batches with a batch index greater than this value. Use the &#x60;nextToken&#x60; from the previous response. | (optional) defaults to undefined|
+| **status** | [**&#39;pending&#39; | &#39;running&#39; | &#39;completed&#39; | &#39;failed&#39;**]**Array<&#39;pending&#39; &#124; &#39;running&#39; &#124; &#39;completed&#39; &#124; &#39;failed&#39;>** | Only return batches with this status. The platform does not yet apply &#x60;startAfter&#x60; to status-filtered queries, so only the first page of a filtered result is reachable. | (optional) defaults to undefined|
+| **cursor** | [**string**] | Deprecated. Any string is accepted. A batch index (digits) is treated as &#x60;startAfter&#x60;, which wins when both are given. Any other value is ignored: the platform has no opaque cursor. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -304,6 +311,7 @@ const { status, data } = await apiInstance.listOrchestrationBatches(
 |**200** | Batch history |  -  |
 |**403** | Access denied |  -  |
 |**404** | Orchestration not found |  -  |
+|**422** | Invalid query parameters |  -  |
 |**500** | Failed to list orchestration batches |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -325,7 +333,7 @@ const configuration = new Configuration();
 const apiInstance = new AIOrchestrationsApi(configuration);
 
 let organisation: string; //The organisation machine name (default to undefined)
-let status: 'pending' | 'running' | 'paused' | 'completed' | 'failed' | 'cancelled'; //Filter by orchestration status (optional) (default to undefined)
+let status: 'pending' | 'running' | 'paused' | 'completed' | 'completed_with_failures' | 'failed' | 'cancelled'; //Filter by orchestration status. `completed_with_failures` is the end state when the run finished but at least one item failed. (optional) (default to undefined)
 let limit: number; //Maximum number of results (optional) (default to 20)
 let cursor: string; //Pagination cursor from previous response (optional) (default to undefined)
 
@@ -342,7 +350,7 @@ const { status, data } = await apiInstance.listOrchestrations(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **organisation** | [**string**] | The organisation machine name | defaults to undefined|
-| **status** | [**&#39;pending&#39; | &#39;running&#39; | &#39;paused&#39; | &#39;completed&#39; | &#39;failed&#39; | &#39;cancelled&#39;**]**Array<&#39;pending&#39; &#124; &#39;running&#39; &#124; &#39;paused&#39; &#124; &#39;completed&#39; &#124; &#39;failed&#39; &#124; &#39;cancelled&#39;>** | Filter by orchestration status | (optional) defaults to undefined|
+| **status** | [**&#39;pending&#39; | &#39;running&#39; | &#39;paused&#39; | &#39;completed&#39; | &#39;completed_with_failures&#39; | &#39;failed&#39; | &#39;cancelled&#39;**]**Array<&#39;pending&#39; &#124; &#39;running&#39; &#124; &#39;paused&#39; &#124; &#39;completed&#39; &#124; &#39;completed_with_failures&#39; &#124; &#39;failed&#39; &#124; &#39;cancelled&#39;>** | Filter by orchestration status. &#x60;completed_with_failures&#x60; is the end state when the run finished but at least one item failed. | (optional) defaults to undefined|
 | **limit** | [**number**] | Maximum number of results | (optional) defaults to 20|
 | **cursor** | [**string**] | Pagination cursor from previous response | (optional) defaults to undefined|
 
