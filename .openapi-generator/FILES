@@ -62,6 +62,7 @@ docs/ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner.md
 docs/ApplicationDatabaseInstancePendingModifications.md
 docs/ApplicationDatabases.md
 docs/ApplicationDeploymentInformationInner.md
+docs/ApplicationEnvironmentsInner.md
 docs/ApplicationFilesystem.md
 docs/ApplicationImageReference.md
 docs/ApplicationMetadataResponse.md
