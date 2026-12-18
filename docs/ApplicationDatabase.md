@@ -1,6 +1,6 @@
 # ApplicationDatabase
 
-Database configuration
+Deprecated: the API does not return this object. Read the database with GET /applications/{application}/database, or databaseEndpoint here.
 
 ## Properties
 

@@ -1,6 +1,6 @@
 # ApplicationFilesystem
 
-Filesystem configuration
+Deprecated: the API does not return this object. Read filesystemId instead.
 
 ## Properties
 
